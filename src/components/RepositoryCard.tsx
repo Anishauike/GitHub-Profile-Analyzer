@@ -48,9 +48,9 @@ export default function RepositoryCard({ repo }: RepositoryCardProps) {
         <span className="flex items-center gap-1.5">
           <span
             className="inline-block h-2.5 w-2.5 rounded-full"
-            style={{ backgroundColor: languageColors[repo.primaryLanguage] || '#8b8b8b' }}
+            style={{ backgroundColor: languageColors[repo.language] || '#8b8b8b' }}
           />
-          {repo.primaryLanguage}
+          {repo.language}
         </span>
         <span className="flex items-center gap-1">
           <Star className="h-3.5 w-3.5" />
@@ -74,9 +74,10 @@ export default function RepositoryCard({ repo }: RepositoryCardProps) {
         </span>
         <span className="flex items-center gap-1">
           <Clock className="h-3.5 w-3.5" />
-          Updated {repo.lastUpdated}
+          Updated {repo.updatedAt}
         </span>
       </div>
     </div>
   );
 }
+

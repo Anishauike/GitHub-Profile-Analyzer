@@ -1,8 +1,8 @@
 import { ExternalLink, MapPin, Building2, Users, BookOpen } from 'lucide-react';
-import type { GitHubProfile } from '../types/github';
+import type { GithubProfile } from '../types/github';
 
 interface ProfileHeaderProps {
-  profile: GitHubProfile;
+  profile: GithubProfile;
 }
 
 export default function ProfileHeader({ profile }: ProfileHeaderProps) {
@@ -11,7 +11,7 @@ export default function ProfileHeader({ profile }: ProfileHeaderProps) {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
         {/* Avatar */}
         <img
-          src={profile.avatarUrl}
+          src={profile.avatar}
           alt={`${profile.name}'s avatar`}
           className="h-20 w-20 flex-shrink-0 rounded-full border-2 border-gray-100 bg-gray-50 object-cover"
         />
@@ -66,3 +66,4 @@ export default function ProfileHeader({ profile }: ProfileHeaderProps) {
     </div>
   );
 }
+

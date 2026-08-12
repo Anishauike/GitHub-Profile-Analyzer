@@ -6,7 +6,7 @@ interface RepositoryTableProps {
   repositories: Repository[];
 }
 
-type SortKey = 'name' | 'stars' | 'forks' | 'qualityScore' | 'lastUpdated';
+type SortKey = 'name' | 'stars' | 'forks' | 'qualityScore' | 'updatedAt';
 type SortDir = 'asc' | 'desc';
 
 const languageColors: Record<string, string> = {
@@ -25,7 +25,7 @@ export default function RepositoryTable({ repositories }: RepositoryTableProps) 
 
   // Extract unique languages for filter
   const uniqueLanguages = useMemo(
-    () => Array.from(new Set(repositories.map((r) => r.primaryLanguage))).sort(),
+    () => Array.from(new Set(repositories.map((r) => r.language))).sort(),
     [repositories]
   );
 
@@ -36,7 +36,7 @@ export default function RepositoryTable({ repositories }: RepositoryTableProps) 
         repo.name.toLowerCase().includes(search.toLowerCase()) ||
         repo.description.toLowerCase().includes(search.toLowerCase());
       const matchesLang =
-        languageFilter === 'all' || repo.primaryLanguage === languageFilter;
+        languageFilter === 'all' || repo.language === languageFilter;
       return matchesSearch && matchesLang;
     });
   }, [repositories, search, languageFilter]);
@@ -164,9 +164,9 @@ export default function RepositoryTable({ repositories }: RepositoryTableProps) 
                   <span className="flex items-center gap-1.5">
                     <span
                       className="inline-block h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: languageColors[repo.primaryLanguage] || '#8b8b8b' }}
+                      style={{ backgroundColor: languageColors[repo.language] || '#8b8b8b' }}
                     />
-                    {repo.primaryLanguage}
+                    {repo.language}
                   </span>
                 </td>
                 <td className="px-5 py-3.5 text-right">
@@ -184,7 +184,7 @@ export default function RepositoryTable({ repositories }: RepositoryTableProps) 
                 <td className="px-5 py-3.5 text-gray-500">
                   <span className="flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5" />
-                    {repo.lastUpdated}
+                    {repo.updatedAt}
                   </span>
                 </td>
                 <td className="px-5 py-3.5 text-right">
@@ -216,9 +216,9 @@ export default function RepositoryTable({ repositories }: RepositoryTableProps) 
               <span className="flex items-center gap-1">
                 <span
                   className="inline-block h-2 w-2 rounded-full"
-                  style={{ backgroundColor: languageColors[repo.primaryLanguage] || '#8b8b8b' }}
+                  style={{ backgroundColor: languageColors[repo.language] || '#8b8b8b' }}
                 />
-                {repo.primaryLanguage}
+                {repo.language}
               </span>
               <span className="flex items-center gap-1">
                 <Star className="h-3 w-3" /> {repo.stars}
@@ -227,7 +227,7 @@ export default function RepositoryTable({ repositories }: RepositoryTableProps) 
                 <GitFork className="h-3 w-3" /> {repo.forks}
               </span>
               <span className="flex items-center gap-1">
-                <Clock className="h-3 w-3" /> {repo.lastUpdated}
+                <Clock className="h-3 w-3" /> {repo.updatedAt}
               </span>
             </div>
           </div>
@@ -243,3 +243,4 @@ export default function RepositoryTable({ repositories }: RepositoryTableProps) 
     </div>
   );
 }
+

@@ -2,8 +2,8 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { BookOpen, Star, Users, Code2, ArrowRight } from 'lucide-react';
 
-import { analyzeProfile } from '../services/githubService';
-import type { ProfileAnalysis, ApiError } from '../types/github';
+import { getGithubProfile } from '../services/githubService';
+import type { GithubAnalysis, ApiError } from '../types/github';
 
 import SearchBar from '../components/SearchBar';
 import ProfileHeader from '../components/ProfileHeader';
@@ -22,7 +22,7 @@ export default function Dashboard() {
   const { username } = useParams<{ username: string }>();
   const navigate = useNavigate();
 
-  const [data, setData] = useState<ProfileAnalysis | null>(null);
+  const [data, setData] = useState<GithubAnalysis | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadingStep, setLoadingStep] = useState(0);
@@ -48,7 +48,7 @@ export default function Dashboard() {
         }
       }, 500);
 
-      const result = await analyzeProfile(user);
+      const result = await getGithubProfile(user);
 
       if (stepInterval.current) clearInterval(stepInterval.current);
       setLoadingStep(4);
@@ -114,7 +114,7 @@ export default function Dashboard() {
       {/* Score + Metrics row */}
       <div className="mt-6 grid gap-6 lg:grid-cols-[320px_1fr]">
         {/* Score card */}
-        <ScoreCard score={data.score} />
+        <ScoreCard score={data.scores} />
 
         {/* Metrics grid */}
         <div className="grid grid-cols-2 gap-4 self-start">
@@ -158,9 +158,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Strengths & Improvements */}
       <div className="mt-6">
-        <StrengthsCard strengths={data.strengths} improvements={data.improvements} />
+        <StrengthsCard strengths={data.strengths} weaknesses={data.weaknesses} />
       </div>
 
       {/* Repository Table */}
@@ -170,3 +169,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
+

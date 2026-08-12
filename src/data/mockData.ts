@@ -1,10 +1,10 @@
-import type { ProfileAnalysis } from '../types/github';
+import type { GithubAnalysis } from '../types/github';
 
-export const mockAnalysis: ProfileAnalysis = {
+export const mockAnalysis: GithubAnalysis = {
   profile: {
     username: 'alexdev',
     name: 'Alex Developer',
-    avatarUrl: 'https://api.dicebear.com/9.x/notionists/svg?seed=alexdev&backgroundColor=e0e0e0',
+    avatar: 'https://api.dicebear.com/9.x/notionists/svg?seed=alexdev&backgroundColor=e0e0e0',
     bio: 'Full-stack developer building web applications. Open source enthusiast. Building tools that matter.',
     profileUrl: 'https://github.com/alexdev',
     followers: 245,
@@ -16,7 +16,7 @@ export const mockAnalysis: ProfileAnalysis = {
     blog: 'https://alexdev.io',
   },
 
-  score: {
+  scores: {
     overall: 78,
     maxScore: 100,
     label: 'Strong Developer Profile',
@@ -52,10 +52,10 @@ export const mockAnalysis: ProfileAnalysis = {
     {
       name: 'ai-interview-platform',
       description: 'AI-powered interview preparation platform with real-time feedback and adaptive questioning.',
-      primaryLanguage: 'TypeScript',
+      language: 'TypeScript',
       stars: 42,
       forks: 8,
-      lastUpdated: '3 days ago',
+      updatedAt: '3 days ago',
       hasReadme: true,
       qualityScore: 86,
       url: 'https://github.com/alexdev/ai-interview-platform',
@@ -67,10 +67,10 @@ export const mockAnalysis: ProfileAnalysis = {
     {
       name: 'react-component-library',
       description: 'A collection of reusable React components with TypeScript support and comprehensive documentation.',
-      primaryLanguage: 'TypeScript',
+      language: 'TypeScript',
       stars: 38,
       forks: 12,
-      lastUpdated: '1 week ago',
+      updatedAt: '1 week ago',
       hasReadme: true,
       qualityScore: 91,
       url: 'https://github.com/alexdev/react-component-library',
@@ -82,10 +82,10 @@ export const mockAnalysis: ProfileAnalysis = {
     {
       name: 'python-ml-toolkit',
       description: 'Machine learning utilities and data processing tools for Python projects.',
-      primaryLanguage: 'Python',
+      language: 'Python',
       stars: 31,
       forks: 6,
-      lastUpdated: '2 weeks ago',
+      updatedAt: '2 weeks ago',
       hasReadme: true,
       qualityScore: 79,
       url: 'https://github.com/alexdev/python-ml-toolkit',
@@ -97,10 +97,10 @@ export const mockAnalysis: ProfileAnalysis = {
     {
       name: 'devops-dashboard',
       description: 'Real-time DevOps monitoring dashboard with customizable widgets and alerting.',
-      primaryLanguage: 'JavaScript',
+      language: 'JavaScript',
       stars: 28,
       forks: 4,
-      lastUpdated: '3 weeks ago',
+      updatedAt: '3 weeks ago',
       hasReadme: true,
       qualityScore: 74,
       url: 'https://github.com/alexdev/devops-dashboard',
@@ -112,10 +112,10 @@ export const mockAnalysis: ProfileAnalysis = {
     {
       name: 'api-gateway-service',
       description: 'Lightweight API gateway with rate limiting, authentication, and request routing.',
-      primaryLanguage: 'Java',
+      language: 'Java',
       stars: 24,
       forks: 3,
-      lastUpdated: '1 month ago',
+      updatedAt: '1 month ago',
       hasReadme: true,
       qualityScore: 72,
       url: 'https://github.com/alexdev/api-gateway-service',
@@ -127,10 +127,10 @@ export const mockAnalysis: ProfileAnalysis = {
     {
       name: 'css-animation-library',
       description: 'Lightweight CSS animation utilities for modern web applications.',
-      primaryLanguage: 'CSS',
+      language: 'CSS',
       stars: 21,
       forks: 2,
-      lastUpdated: '2 months ago',
+      updatedAt: '2 months ago',
       hasReadme: false,
       qualityScore: 58,
       url: 'https://github.com/alexdev/css-animation-library',
@@ -166,7 +166,7 @@ export const mockAnalysis: ProfileAnalysis = {
     { text: 'Good open-source engagement with meaningful contributions' },
   ],
 
-  improvements: [
+  weaknesses: [
     { text: 'Some repositories lack proper documentation' },
     { text: 'Several older repositories appear inactive' },
     { text: 'Community engagement could be improved with more collaboration' },
@@ -189,13 +189,13 @@ export const mockAnalysis: ProfileAnalysis = {
 };
 
 // Map of usernames to analyses for mock lookup
-const mockDatabase: Record<string, ProfileAnalysis> = {
+const mockDatabase: Record<string, GithubAnalysis> = {
   alexdev: mockAnalysis,
   octocat: mockAnalysis,
 };
 
 // Returns mock data for any username (simulates API)
-export function getMockAnalysis(username: string): ProfileAnalysis | null {
+export function getMockAnalysis(username: string): GithubAnalysis | null {
   // For demo, return data for any non-empty username with the name adjusted
   if (!username.trim()) return null;
 
@@ -209,7 +209,7 @@ export function getMockAnalysis(username: string): ProfileAnalysis | null {
         ...base.profile,
         username: username.toLowerCase(),
         name: username.charAt(0).toUpperCase() + username.slice(1),
-        avatarUrl: `https://api.dicebear.com/9.x/notionists/svg?seed=${username}&backgroundColor=e0e0e0`,
+        avatar: `https://api.dicebear.com/9.x/notionists/svg?seed=${username}&backgroundColor=e0e0e0`,
         profileUrl: `https://github.com/${username}`,
       },
     };
@@ -217,3 +217,4 @@ export function getMockAnalysis(username: string): ProfileAnalysis | null {
 
   return base;
 }
+

@@ -1,9 +1,9 @@
 // --- Profile Types ---
 
-export interface GitHubProfile {
+export interface GithubProfile {
   username: string;
   name: string;
-  avatarUrl: string;
+  avatar: string;
   bio: string;
   profileUrl: string;
   followers: number;
@@ -20,10 +20,10 @@ export interface GitHubProfile {
 export interface Repository {
   name: string;
   description: string;
-  primaryLanguage: string;
+  language: string;
   stars: number;
   forks: number;
-  lastUpdated: string;
+  updatedAt: string;
   hasReadme: boolean;
   qualityScore: number;
   url: string;
@@ -86,14 +86,14 @@ export interface RecruiterSnapshotData {
 
 // --- Complete Analysis Response ---
 
-export interface ProfileAnalysis {
-  profile: GitHubProfile;
-  score: DeveloperScore;
+export interface GithubAnalysis {
+  profile: GithubProfile;
+  scores: DeveloperScore;
   repositories: Repository[];
   languages: LanguageBreakdown[];
   activity: MonthlyActivity[];
   strengths: StrengthItem[];
-  improvements: ImprovementItem[];
+  weaknesses: ImprovementItem[];
   recruiterSnapshot: RecruiterSnapshotData;
   metrics: {
     totalRepos: number;
@@ -110,3 +110,4 @@ export interface ApiError {
   message: string;
   details?: string;
 }
+
